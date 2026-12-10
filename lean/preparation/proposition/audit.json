@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex count is positive and the edge count can be zero, as allowed by the paper’s finite setting.",
+      "clause": "domain",
+      "conclusion": "The conjectured bound is asserted for every finite hypergraph and every field satisfying these hypotheses.",
+      "definitions": "Fin n indexes the vertices and Fin m indexes all edge occurrences, each assigned a subset of Fin n.",
+      "dependencies": "Fin, Finset and the Field and NeZero typeclasses give the finite domains and field operations.",
+      "hypotheses": "The manuscript requires nonempty vertices, represented explicitly by the NeZero n instance.",
+      "nonvacuity": "A hypergraph with one vertex and no edges is admissible, and the hypotheses also admit many nonempty edge families.",
+      "quantifiers": "The field, vertex count, occurrence count, hypergraph and coefficient function are universally quantified.",
+      "scope_and_credit": "Section 2, p. 5 gives the source finite loopless multihypergraph conventions used by Conjecture 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 0 the edge-size premise is vacuous. If m is positive, admissibility forces n at least two.",
+      "clause": "multiplicity",
+      "conclusion": "Both the polynomial and induced density use each occurrence as a separate member of the indexed family.",
+      "definitions": "Different occurrence indices can map to the same vertex set, preserving genuine multiple edges.",
+      "dependencies": "Finset.card measures the number of vertices in an occurrence, while Fin m preserves occurrence counts.",
+      "hypotheses": "The hypothesis 2 ≤ (H e).card requires at least two vertices in every edge and excludes loops.",
+      "nonvacuity": "Three occurrences of the same three-vertex edge are permitted, so the assumption does not enforce simplicity.",
+      "quantifiers": "The size condition quantifies over each occurrence index e in Fin m, which may have repeated vertex subsets.",
+      "scope_and_credit": "Section 2, p. 5 explicitly permits multiple edges, excludes loops and restricts to finite hypergraphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrary characteristic and equality among coefficients are allowed, including fully balanced polynomials.",
+      "clause": "coefficients",
+      "conclusion": "The bound refers to the polynomial formed from the initially assigned coefficients, with the assignment fixed.",
+      "definitions": "The function assigns a field element to an occurrence and vertex. Only the incident values occur in the polynomial.",
+      "dependencies": "Field K supplies the field operations and its nontriviality. The Finset membership test enforces incidence.",
+      "hypotheses": "For each e and v in H e the condition a e v ≠ 0 is required. Unused entries are unrestricted.",
+      "nonvacuity": "For any field, setting every incident coefficient equal to one produces an admissible assignment.",
+      "quantifiers": "The coefficient function is universally quantified, with the nonzero condition applied to every incident pair.",
+      "scope_and_credit": "Nonzero field coefficients come from pp. 2 and 5. Full unbalance is the separately stated hypothesis of Conjecture 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated edge occurrences contribute repeated factors. An empty product is the constant polynomial one.",
+      "clause": "polynomial",
+      "conclusion": "edgePolynomial H a constructs exactly the fixed polynomial whose Alon–Tarsi number is bounded.",
+      "definitions": "MvPolynomial (Fin n) K is the polynomial ring on n variables, C embeds coefficients and X v gives a variable.",
+      "dependencies": "Mathlib MvPolynomial and the finite product and sum operations implement the paper’s product of linear forms.",
+      "hypotheses": "Each linear factor contains distinct variables with nonzero coefficients and the edge contains at least two vertices.",
+      "nonvacuity": "Every linear factor is nonzero, and multiplication of nonzero polynomials over a field gives a nonzero polynomial.",
+      "quantifiers": "The product ranges over every edge occurrence and the inner sum ranges over its member vertices.",
+      "scope_and_credit": "Equation (1) on p. 2 and the repeated definition on p. 5 give this construction in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is eligible, even with isolated vertices. If there are no edges all these ratios vanish.",
+      "clause": "density",
+      "conclusion": "The upper bound uses the ceiling of exactly the maximum induced edge count divided by the vertex count.",
+      "definitions": "edgeCount counts the indices with H e contained in S. density takes the finite supremum of the rational ratio.",
+      "dependencies": "Finset.univ, filter, card and sup′ with rational division implement the stated density formula.",
+      "hypotheses": "The nonempty filter ensures a positive denominator and NeZero n supplies at least one candidate subset.",
+      "nonvacuity": "The full nonempty vertex set ensures a nonempty finite collection of ratios whose maximum is attained.",
+      "quantifiers": "The outer maximum ranges over every nonempty vertex subset and the inner count over all contained edge occurrences.",
+      "scope_and_credit": "The definition is on pp. 3 and 5 of the paper, using the induced edge family and every occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant polynomial one has zero exponent vector, AT equal to one, and nonempty highest-degree support.",
+      "clause": "ATNumber",
+      "conclusion": "AT(p) ≤ k is equivalent to existence of a top-degree supported monomial with every exponent strictly less than k.",
+      "definitions": "A finitely supported map on Fin n lists the nonnegative exponents. Its sum gives the degree of the corresponding monomial.",
+      "dependencies": "Mathlib MvPolynomial.coeff, totalDegree and Finsupp.sum express the coefficient and the total exponent of a monomial.",
+      "hypotheses": "Membership in S(p) requires nonzero coefficient and total exponent sum equal to p.totalDegree, both explicit conjuncts.",
+      "nonvacuity": "The assumptions ensure the hypergraph polynomial is nonzero and homogeneous of degree equal to the number of edge occurrences.",
+      "quantifiers": "The finite minimum over eligible exponent vectors is encoded by existence of a vector and a strict bound on every index.",
+      "scope_and_credit": "Section 2, p. 5 defines S(p) and AT(p), while p. 2 gives the equivalent definition for homogeneous hypergraph polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density is nonnegative, so the natural ceiling is the ordinary ceiling. An empty edge family gives a threshold of one.",
+      "clause": "conclusion",
+      "conclusion": "The printed weak upper inequality AT(p) ≤ 2⌈ed(H)⌉ + 1 matches ATAtMost at the same integer threshold.",
+      "definitions": "The four local definitions yield the same edge polynomial, induced density, and AT upper-bound predicate as the paper.",
+      "dependencies": "The target’s objects and predicates are defined from Mathlib without assuming a statement of the conjecture as a lemma.",
+      "hypotheses": "The exact premises are positive vertex count, size at least two for each edge, and nonzero coefficients at incidences.",
+      "nonvacuity": "The hypotheses admit both empty and nonempty edge families over arbitrary fields and leave the inequality to be established.",
+      "quantifiers": "Every field, finite domain, indexed edge family and incident coefficient assignment satisfying the premises is quantified universally.",
+      "scope_and_credit": "Conjecture 4 on pp. 4 and 19 is the nine authors’ assertion. Theorem 1 handles coefficient permutations and Conjecture 28 only fully unbalanced polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c54485e00f7f56eaec8df8948c5bc0cbebc77ce7af0842053fb33056cfa31ed",
+  "repository": "lean4human/L4H-20261210-022850-1973-AnholcerConjecture4AlonTarsi",
+  "reviewer_operation": "site-review-HD5-lySc1sVOZT9Zo9fX5PKy1edsLgA7QJzB5mlSQj0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All conditions of the full Conjecture 4 inequality on p. 4 and its identical p. 19 restatement, together with the definitions on pp. 2–3 and 5, are included in the seven anchored source clauses. They account for the complete domains, edge multiplicity, absence of loops, arbitrary field, fixed nonzero incident coefficients, induced density, highest-degree support and integer inequality. The two language versions of the actual numbered request agree with these mathematical obligations and the frozen Lean target. Conjecture 28 and the other related conjectures are separately identified in the paper.",
+  "source_digest": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5",
+  "target_id": "proposition"
+}

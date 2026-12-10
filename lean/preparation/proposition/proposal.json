@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=(V,E)$ be any finite hypergraph with $V\\ne\\varnothing$.",
+      "id": "domain",
+      "lean_fragment": "∀ (K : Type) [Field K] (n m : ℕ) [NeZero n]\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the finite edge family, each index $e\\in E$ denotes one edge occurrence with vertex set $V_e\\subseteq V$. For each $e\\in E$, require $|V_e|\\ge 2$. Occurrences with equal vertex sets have distinct indices.",
+      "id": "multiplicity",
+      "lean_fragment": "(H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),\n    (∀ e, 2 ≤ (H e).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $e\\in E$ and $v\\in V_e$, choose $a_{e,v}\\in K\\setminus\\{0\\}$.",
+      "id": "coefficients",
+      "lean_fragment": "(∀ e v, v ∈ H e → a e v ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p=\\prod_{e\\in E}\\left(\\sum_{v\\in V_e}a_{e,v}x_v\\right)\\in K[x_1,\\ldots,x_n].$$",
+      "id": "polynomial",
+      "lean_fragment": "def edgePolynomial {K : Type*} [CommSemiring K] {n m : ℕ}\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K) : MvPolynomial (Fin n) K :=\n  ∏ e, ∑ v ∈ H e, C (a e v) * X v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty $X\\subseteq V$, let $E(X)=\\{e\\in E:V_e\\subseteq X\\}$. The count $|E(X)|$ includes every occurrence contained in $X$. Define\n\n$$\\operatorname{ed}(H)=\\max_{\\varnothing\\ne X\\subseteq V}\\frac{|E(X)|}{|X|}.$$",
+      "id": "density",
+      "lean_fragment": "def edgeCount {n m : ℕ} (H : Fin m → Finset (Fin n)) (S : Finset (Fin n)) : ℕ :=\n  (Finset.univ.filter fun e => H e ⊆ S).card\n\nnoncomputable def density {n m : ℕ} [NeZero n] (H : Fin m → Finset (Fin n)) : ℚ :=\n  (Finset.univ.filter fun S : Finset (Fin n) => S.Nonempty).sup'\n    (by refine ⟨Finset.univ, ?_⟩; simp) (fun S : Finset (Fin n) =>\n    (edgeCount H S : ℚ) / (S.card : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $p=\\sum_{\\alpha}c_\\alpha x^\\alpha$, define\n\n$$S(p)=\\left\\{\\alpha\\in\\mathbb{Z}_{\\ge 0}^n:\\ c_\\alpha\\ne 0,\\ \\sum_{i=1}^n\\alpha_i=\\deg p\\right\\},\\qquad \\operatorname{AT}(p)=1+\\min_{\\alpha\\in S(p)}\\max_{1\\le i\\le n}\\alpha_i.$$",
+      "id": "ATNumber",
+      "lean_fragment": "def ATAtMost {K : Type*} [CommSemiring K] {n : ℕ} (p : MvPolynomial (Fin n) K) (k : ℕ) : Prop :=\n  ∃ d : Fin n →₀ ℕ, p.coeff d ≠ 0 ∧ (d.sum fun _ e => e) = p.totalDegree ∧ ∀ i, d i < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $H=(V,E)$ be any finite hypergraph with $V\\ne\\varnothing$. Edges may repeat and each edge has at least two vertices. For every field $K$ and every choice of nonzero incident coefficients $a_{e,v}\\in K$, the associated hypergraph polynomial $p$ satisfies\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+      "id": "conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (n m : ℕ) [NeZero n]\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),\n    (∀ e, 2 ≤ (H e).card) → (∀ e v, v ∈ H e → a e v ≠ 0) →\n    ATAtMost (edgePolynomial H a) (2 * ⌈density H⌉₊ + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f788c454a8b16b903a6bd5528aeb131ccf275e3f",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 4 asserts the upper bound for every fixed hypergraph polynomial over every field. The paper proves a related bound after suitable permutations of coefficients in fully unbalanced polynomials. The fixed TrureTuring result gives a multihypergraph counterexample over the field of three elements.",
+      "credit": "Marcin Anholcer, Bartłomiej Bosek, Grzegorz Gutowski, Michał Lasoń, Jakub Przybyło, Oriol Serra, Michał Tuczyński, Lluís Vena and Mariusz Zając pose Conjecture 4 in Alon–Tarsi for hypergraphs, arXiv:2501.00157v2, p. 4 and p. 19 (18 August 2026). The existing formal disproof is credited to TrureTuring contributors at commit 127a4c4469f9961df7d842b65d95551a569210a7.",
+      "motivation": "Anholcer et al. study how induced edge density controls the Alon–Tarsi number of a hypergraph polynomial, with applications to list colouring and edge-weight choosability.",
+      "statement": "Let $H=(V,E)$ be any finite hypergraph with $V\\ne\\varnothing$. Edges may repeat and each edge has at least two vertices. For every field $K$ and every choice of nonzero incident coefficients $a_{e,v}\\in K$, the associated hypergraph polynomial $p$ satisfies\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+      "title": "Anholcer et al.’s Conjecture 4 on the Alon–Tarsi bound for all hypergraph polynomials"
+    },
+    "zh": {
+      "contribution": "猜想 4 对每个域及每组固定非零入射系数的超图多项式断言所述上界。论文证明的相关定理允许在完全不平衡多项式中置换系数。TrureTuring 的固定声明通过三元域上的重复边超图给出否证。",
+      "credit": "Marcin Anholcer、Bartłomiej Bosek、Grzegorz Gutowski、Michał Lasoń、Jakub Przybyło、Oriol Serra、Michał Tuczyński、Lluís Vena 和 Mariusz Zając 在 Alon–Tarsi for hypergraphs，arXiv:2501.00157v2（2026 年 8 月 18 日）第 4 页提出猜想 4，并在第 19 页重述。既有形式化否证归功于 TrureTuring 贡献者，固定提交为 127a4c4469f9961df7d842b65d95551a569210a7。",
+      "motivation": "论文研究诱导边密度如何控制超图多项式的 Alon–Tarsi 数，涉及列表染色及边权选择等应用。",
+      "statement": "设 $H=(V,E)$ 为任意有限超图，且 $V\\ne\\varnothing$。边可以重复出现，每条边至少有两个顶点。对任意域 $K$ 和任意一组非零入射系数 $a_{e,v}\\in K$，相应的超图多项式 $p$ 满足\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+      "title": "Anholcer 等关于任意超图多项式的 Alon–Tarsi 上界的猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022850-1973-AnholcerConjecture4AlonTarsi",
+  "review_scope": {
+    "boundary_cases": "The vertex set is nonempty, giving a meaningful maximum for density and exponents. No edges gives density zero, constant polynomial one and AT equal to one.",
+    "correspondence": {
+      "conclusion": "The upper bound is encoded by existence of a top-degree monomial of nonzero coefficient with every exponent strictly below the given integer threshold.",
+      "correspondence": "Fin m preserves the identity of edge occurrences, Fin n represents vertices, edgeCount and density measure induced edge counts, and edgePolynomial and ATAtMost express the polynomial and its upper bound.",
+      "definitions": "The hypergraph polynomial is defined by equation (1), p. 2, the induced density on pp. 3 and 5, and the maximum-degree definition of AT on p. 5.",
+      "hypotheses": "Finite hypergraphs permit multiple edges of size at least two, the vertex set is nonempty and all incident coefficients are nonzero over an arbitrary field.",
+      "reviewer": "site-review-HD5-lySc1sVOZT9Zo9fX5PKy1edsLgA7QJzB5mlSQj0",
+      "scope": "Conjecture 4 is the universal fixed-polynomial assertion. Conjecture 28 is separately stated on p. 19 for fully unbalanced polynomials. The existing formal disproof of their disjunction also refutes Conjecture 4.",
+      "source_statement": "Conjecture 4 of arXiv:2501.00157v2 on p. 4 is identically restated in Section 5 on p. 19."
+    },
+    "dependencies": "Mathlib supplies fields, finite sets, finitely supported exponents, multivariate polynomials, rationals and ceilings. The prior disproof imports the pinned TrureTuring result at the proof stage.",
+    "domains": "The field, finite positive vertex count, arbitrary finite edge count, edge vertex sets and field coefficients are universally quantified.",
+    "nonvacuity": "Nonzero coefficients at distinct variables in each nonempty edge imply nonzero linear factors and hence a nonzero polynomial over a field. At least one nonempty vertex subset exists.",
+    "preparer": "site-publication-f788c454a8b16b903a6bd5528aeb131ccf275e3f",
+    "reviewer": "site-review-HD5-lySc1sVOZT9Zo9fX5PKy1edsLgA7QJzB5mlSQj0",
+    "source_sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5",
+    "target_digest": "1f200c3ddc38c33ce0bf871047a3b5cc2db43fa2ae95f11b3ea83f5ad21334ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Bartłomiej Bosek",
+      "Grzegorz Gutowski",
+      "Michał Lasoń",
+      "Jakub Przybyło",
+      "Oriol Serra",
+      "Michał Tuczyński",
+      "Lluís Vena",
+      "Mariusz Zając"
+    ],
+    "locator": "arXiv:2501.00157v2, Section 1 (Introduction), Conjecture 4, printed and PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Anholcer, Bosek, Gutowski, Lasoń, Przybyło, Serra, Tuczyński, Vena and Zając posed Conjecture 4. TrureTuring’s characteristic-three counterexample at commit 127a4c4469f9961df7d842b65d95551a569210a7 refutes the full conjecture by using three occurrences of the same three-vertex edge.",
+    "revision": "f788c454a8b16b903a6bd5528aeb131ccf275e3f",
+    "sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5"
+  },
+  "source_digest": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5",
+  "sources": {
+    "README.md": {
+      "sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.Algebra.MvPolynomial.CommRing\nimport Mathlib.Algebra.CharP.Lemmas\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Tactic\n\nopen MvPolynomial\n\ndef edgeCount {n m : ℕ} (H : Fin m → Finset (Fin n)) (S : Finset (Fin n)) : ℕ :=\n  (Finset.univ.filter fun e => H e ⊆ S).card\n\nnoncomputable def density {n m : ℕ} [NeZero n] (H : Fin m → Finset (Fin n)) : ℚ :=\n  (Finset.univ.filter fun S : Finset (Fin n) => S.Nonempty).sup'\n    (by refine ⟨Finset.univ, ?_⟩; simp) (fun S : Finset (Fin n) =>\n    (edgeCount H S : ℚ) / (S.card : ℚ))\n\ndef ATAtMost {K : Type*} [CommSemiring K] {n : ℕ} (p : MvPolynomial (Fin n) K) (k : ℕ) : Prop :=\n  ∃ d : Fin n →₀ ℕ, p.coeff d ≠ 0 ∧ (d.sum fun _ e => e) = p.totalDegree ∧ ∀ i, d i < k\n\nnoncomputable def edgePolynomial {K : Type*} [CommSemiring K] {n m : ℕ}\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K) : MvPolynomial (Fin n) K :=\n  ∏ e, ∑ v ∈ H e, C (a e v) * X v\n\n/-- Anholcer et al., arXiv:2501.00157v2, Conjecture 4, p. 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] (n m : ℕ) [NeZero n]\n    (H : Fin m → Finset (Fin n)) (a : Fin m → Fin n → K),\n    (∀ e, 2 ≤ (H e).card) → (∀ e v, v ∈ H e → a e v ≠ 0) →\n    ATAtMost (edgePolynomial H a) (2 * ⌈density H⌉₊ + 1)\n",
+    "state": "preparing",
+    "target_digest": "1f200c3ddc38c33ce0bf871047a3b5cc2db43fa2ae95f11b3ea83f5ad21334ed"
+  },
+  "target_id": "proposition"
+}
