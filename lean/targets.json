@@ -9,5 +9,41 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-022850-1973-AnholcerConjecture4AlonTarsi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=(V,E)$ be any finite hypergraph with $V\\ne\\varnothing$. Edges may repeat and each edge has at least two vertices. For every field $K$ and every choice of nonzero incident coefficients $a_{e,v}\\in K$, the associated hypergraph polynomial $p$ satisfies\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+          "title": "Anholcer et al.’s Conjecture 4 on the Alon–Tarsi bound for all hypergraph polynomials",
+          "value": "The conjecture asks whether induced edge density alone gives the stated Alon–Tarsi bound for every choice of nonzero incident coefficients over every field."
+        },
+        "zh": {
+          "statement": "设 $H=(V,E)$ 为任意有限超图，且 $V\\ne\\varnothing$。边可以重复出现，每条边至少有两个顶点。对任意域 $K$ 和任意一组非零入射系数 $a_{e,v}\\in K$，相应的超图多项式 $p$ 满足\n\n$$\\operatorname{AT}(p)\\le 2\\lceil\\operatorname{ed}(H)\\rceil+1.$$",
+          "title": "Anholcer 等关于任意超图多项式的 Alon–Tarsi 上界的猜想 4",
+          "value": "该猜想询问诱导边密度能否对每个域和每组非零入射系数给出所述的 Alon–Tarsi 上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Bartłomiej Bosek",
+          "Grzegorz Gutowski",
+          "Michał Lasoń",
+          "Jakub Przybyło",
+          "Oriol Serra",
+          "Michał Tuczyński",
+          "Lluís Vena",
+          "Mariusz Zając"
+        ],
+        "locator": "arXiv:2501.00157v2, Section 1 (Introduction), Conjecture 4, printed and PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Anholcer, Bosek, Gutowski, Lasoń, Przybyło, Serra, Tuczyński, Vena and Zając posed Conjecture 4. TrureTuring’s characteristic-three counterexample at commit 127a4c4469f9961df7d842b65d95551a569210a7 refutes the full conjecture by using three occurrences of the same three-vertex edge.",
+        "revision": "f788c454a8b16b903a6bd5528aeb131ccf275e3f",
+        "sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5"
+      },
+      "state": "preparing",
+      "target_digest": "1f200c3ddc38c33ce0bf871047a3b5cc2db43fa2ae95f11b3ea83f5ad21334ed"
+    }
+  }
 }
