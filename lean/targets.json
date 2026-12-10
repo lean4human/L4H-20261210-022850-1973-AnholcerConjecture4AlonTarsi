@@ -24,6 +24,30 @@
           "value": "该猜想询问诱导边密度能否对每个域和每组非零入射系数给出所述的 Alon–Tarsi 上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The vertex set is nonempty, giving a meaningful maximum for density and exponents. No edges gives density zero, constant polynomial one and AT equal to one.",
+        "correspondence": {
+          "conclusion": "The upper bound is encoded by existence of a top-degree monomial of nonzero coefficient with every exponent strictly below the given integer threshold.",
+          "correspondence": "Fin m preserves the identity of edge occurrences, Fin n represents vertices, edgeCount and density measure induced edge counts, and edgePolynomial and ATAtMost express the polynomial and its upper bound.",
+          "definitions": "The hypergraph polynomial is defined by equation (1), p. 2, the induced density on pp. 3 and 5, and the maximum-degree definition of AT on p. 5.",
+          "hypotheses": "Finite hypergraphs permit multiple edges of size at least two, the vertex set is nonempty and all incident coefficients are nonzero over an arbitrary field.",
+          "reviewer": "site-review-HD5-lySc1sVOZT9Zo9fX5PKy1edsLgA7QJzB5mlSQj0",
+          "scope": "Conjecture 4 is the universal fixed-polynomial assertion. Conjecture 28 is separately stated on p. 19 for fully unbalanced polynomials. The existing formal disproof of their disjunction also refutes Conjecture 4.",
+          "source_statement": "Conjecture 4 of arXiv:2501.00157v2 on p. 4 is identically restated in Section 5 on p. 19."
+        },
+        "dependencies": "Mathlib supplies fields, finite sets, finitely supported exponents, multivariate polynomials, rationals and ceilings. The prior disproof imports the pinned TrureTuring result at the proof stage.",
+        "domains": "The field, finite positive vertex count, arbitrary finite edge count, edge vertex sets and field coefficients are universally quantified.",
+        "evidence": {
+          "audit_sha256": "47374a527b96ef704de719ff781d378473640eae4f7f78e8f8fad23c9791f3ed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c54485e00f7f56eaec8df8948c5bc0cbebc77ce7af0842053fb33056cfa31ed"
+        },
+        "nonvacuity": "Nonzero coefficients at distinct variables in each nonempty edge imply nonzero linear factors and hence a nonzero polynomial over a field. At least one nonempty vertex subset exists.",
+        "preparer": "site-publication-f788c454a8b16b903a6bd5528aeb131ccf275e3f",
+        "reviewer": "site-review-HD5-lySc1sVOZT9Zo9fX5PKy1edsLgA7QJzB5mlSQj0",
+        "source_sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5",
+        "target_digest": "1f200c3ddc38c33ce0bf871047a3b5cc2db43fa2ae95f11b3ea83f5ad21334ed"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -42,7 +66,7 @@
         "revision": "f788c454a8b16b903a6bd5528aeb131ccf275e3f",
         "sha256": "5fe8125f1b8ef7b2b9a36585485b9f94d2ddb40eb44545436e45ece11a0cc9f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f200c3ddc38c33ce0bf871047a3b5cc2db43fa2ae95f11b3ea83f5ad21334ed"
     }
   }
